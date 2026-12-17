@@ -4,6 +4,9 @@ updates:
   - package-ecosystem: npm
     directory: /
     target-branch: testing
+    # The default "/" would put slashes into the branch name, unlike our own branches
+    pull-request-branch-name:
+      separator: '-'
     # Path dep is a sibling submodule in the ckeditor5 repo and doesn't exist in this one
     exclude-paths:
       - 'awesomplete/**'
