@@ -1,0 +1,34 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: testing
+    # Path dep is a sibling submodule in the ckeditor5 repo and doesn't exist in this one
+    exclude-paths:
+      - 'awesomplete/**'
+    # Without a lockfile, updates within the existing version range only show up if package.json itself is bumped
+    versioning-strategy: increase
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Vienna
+    # Same cooldown as in the ckeditor5 repo; must stay > min-release-age in its .npmrc
+    cooldown:
+      default-days: 15
+    groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Majors need code/config migrations Dependabot can't do; they are done together during the Angular update
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
+      # Pinned to the same exact version as in the ckeditor5 repo; a mismatch causes
+      # CKEditor's "duplicated modules" error, so all repos are bumped together by hand
+      - dependency-name: ckeditor5
