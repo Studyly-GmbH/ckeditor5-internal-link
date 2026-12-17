@@ -11,7 +11,7 @@ updates:
     versioning-strategy: increase
     schedule:
       interval: weekly
-      day: monday
+      day: wednesday
       time: '06:00'
       timezone: Europe/Vienna
     # Same cooldown as in the ckeditor5 repo; must stay > min-release-age in its .npmrc
